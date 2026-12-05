@@ -1,0 +1,17 @@
+payment_nature,nature_group,records,total_usd,pct_of_all_usd,median_usd,p90_usd,max_usd
+Compensation for serving as faculty or as a speaker for a medical education program,everyday,15039,34131280.73,0.87,1521.0,4800.0,523292.0
+Consulting Fee,everyday,205079,648985307.63,16.54,1500.0,6750.0,1648531.35
+"Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program",everyday,249154,751881628.25,19.16,2025.0,5025.0,5000000.0
+Royalty or License,royalty_or_licence,15496,1203443512.93,30.67,4477.16,78404.17,400000000.0
+Gift,everyday,26637,5764206.4,0.15,72.12,319.49,473400.0
+Entertainment,everyday,5849,506793.38,0.01,41.1,152.04,6686.33
+Charitable Contribution,everyday,680,5282163.68,0.13,100.0,8500.0,620750.0
+Food and Beverage,everyday,14764648,443396829.52,11.3,20.32,56.81,239058.0
+Long term medical supply or device loan,everyday,16837,38581138.32,0.98,99.7,4942.13,431571.0
+Space rental or facility fees (teaching hospital only),everyday,8371,37314257.73,0.95,2500.0,8000.0,993000.0
+Debt forgiveness,everyday,6179,48590175.68,1.24,602.03,10964.84,5236168.0
+Travel and Lodging,everyday,623496,209661392.71,5.34,195.5,707.94,81015.0
+Honoraria,everyday,25134,80489846.65,2.05,2000.0,5800.0,756250.0
+Acquisitions,acquisition,405,223880856.47,5.71,6243.97,221913.61,55070139.51
+Grant,everyday,7352,121704360.82,3.1,4000.0,35000.0,3500000.0
+Education,everyday,161500,69937211.9,1.78,76.48,1165.65,400000.0

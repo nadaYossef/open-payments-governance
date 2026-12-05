@@ -1,0 +1,31 @@
+{
+  "run_at_utc": "2026-12-04T23:39:04+00:00",
+  "detector": "Presidio + spaCy en_core_web_sm",
+  "min_score": 0.6,
+  "entities": [
+    "PERSON",
+    "EMAIL_ADDRESS",
+    "PHONE_NUMBER",
+    "US_SSN",
+    "NPI",
+    "TITLED_NAME"
+  ],
+  "distinct_texts": 136240,
+  "records_with_text": 903189,
+  "texts_with_findings": 819,
+  "records_with_findings": 3202,
+  "texts_by_entity": {
+    "PERSON": 701,
+    "TITLED_NAME": 410,
+    "NPI": 18,
+    "EMAIL_ADDRESS": 2,
+    "PHONE_NUMBER": 1
+  },
+  "records_by_entity": {
+    "PERSON": 2949,
+    "TITLED_NAME": 909,
+    "NPI": 18,
+    "EMAIL_ADDRESS": 15,
+    "PHONE_NUMBER": 1
+  }
+}

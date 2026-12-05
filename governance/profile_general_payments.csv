@@ -1,0 +1,92 @@
+column_name,group,rows,filled,fill_pct,approx_distinct,min_len,max_len,cms_max_length,longer_than_cms_max,top_values
+Change_Type,record status,16131856,16131856,100.0,2,3,3,9,False,"NEW (16,126,871) | ADD (4,985)"
+Covered_Recipient_Type,recipient,16131856,16131856,100.0,3,27,44,55,False,"Covered Recipient Physician (10,129,623) | Covered Recipient Non-Physician Practitioner (5,966,664) | Covered Recipient Teaching Hospital (35,569)"
+Teaching_Hospital_CCN,recipient: hospital,16131856,35569,0.22,1249,6,6,6,False,390111 (664) | 360180 (520) | 100007 (511)
+Teaching_Hospital_ID,recipient: hospital,16131856,35569,0.22,1244,5,5,38,False,16769 (664) | 16678 (520) | 15881 (511)
+Teaching_Hospital_Name,recipient: hospital,16131856,35569,0.22,2282,6,36,50,False,Hospital Of The Univ Of Penna (533) | Univ Of Missouri Health Care (416) | University Of Washington Med Ctr (387)
+Covered_Recipient_Profile_ID,recipient: person,16131856,16096287,99.78,1007546,1,8,38,False,(withheld: personal column)
+Covered_Recipient_NPI,recipient: person,16131856,16089033,99.73,1058784,10,10,10,False,(withheld: personal column)
+Covered_Recipient_First_Name,recipient: person,16131856,16096287,99.78,105027,1,24,50,False,(withheld: personal column)
+Covered_Recipient_Middle_Name,recipient: person,16131856,9682415,60.02,79928,1,40,50,False,(withheld: personal column)
+Covered_Recipient_Last_Name,recipient: person,16131856,16096287,99.78,302369,1,35,50,False,(withheld: personal column)
+Covered_Recipient_Name_Suffix,recipient: person,16131856,109511,0.68,544,1,25,25,False,(withheld: personal column)
+Recipient_Primary_Business_Street_Address_Line1,recipient: address,16131856,16131856,100.0,799686,1,115,115,False,(withheld: personal column)
+Recipient_Primary_Business_Street_Address_Line2,recipient: address,16131856,2876594,17.83,74910,1,75,115,False,(withheld: personal column)
+Recipient_City,recipient: address,16131856,16131856,100.0,24748,1,50,50,False,(withheld: personal column)
+Recipient_State,recipient: address,16131856,16131363,100.0,59,2,2,2,False,(withheld: personal column)
+Recipient_Zip_Code,recipient: address,16131856,16131363,100.0,285370,5,10,10,False,(withheld: personal column)
+Recipient_Country,recipient: address,16131856,16131856,100.0,33,5,36,50,False,(withheld: personal column)
+Recipient_Province,recipient: address,16131856,395,0.0,78,1,22,35,False,(withheld: personal column)
+Recipient_Postal_Code,recipient: address,16131856,493,0.0,143,1,17,20,False,(withheld: personal column)
+Covered_Recipient_Primary_Type_1,recipient: practice,16131856,16096287,99.78,12,12,38,50,False,"Medical Doctor (8,336,482) | Nurse Practitioner (3,933,611) | Physician Assistant (1,919,338)"
+Covered_Recipient_Primary_Type_2,recipient: practice,16131856,1080,0.01,5,18,38,50,False,Nurse Practitioner (727) | Certified Nurse-Midwife (279) | Clinical Nurse Specialist (63)
+Covered_Recipient_Primary_Type_3,recipient: practice,16131856,682,0.0,1,25,25,50,False,Clinical Nurse Specialist (682)
+Covered_Recipient_Primary_Type_4,recipient: practice,16131856,682,0.0,1,38,38,50,False,Certified Registered Nurse Anesthetist (682)
+Covered_Recipient_Primary_Type_5,recipient: practice,16131856,682,0.0,1,23,23,50,False,Certified Nurse-Midwife (682)
+Covered_Recipient_Primary_Type_6,recipient: practice,16131856,682,0.0,1,26,26,50,False,Anesthesiologist Assistant (682)
+Covered_Recipient_Specialty_1,recipient: practice,16131856,16096287,99.78,398,24,130,150,False,"Physician Assistants & Advanced Practice Nursing Providers|Nurse Practitioner|Family (1,596,475) | Physician Assistants & Advanced Practice Nursing Providers|Physician Assistant (1,485,671) | Physician Assistants & Advanced Practice Nursing Providers|Nurse Practitioner (1,198,181)"
+Covered_Recipient_Specialty_2,recipient: practice,16131856,27,0.0,11,60,101,150,False,Physician Assistants & Advanced Practice Nursing Providers|Physician Assistant (5) | Physician Assistants & Advanced Practice Nursing Providers|Nurse Practitioner (4) | Physician Assistants & Advanced Practice Nursing Providers|Clinical Nurse Specialist|Medical-Surgical (4)
+Covered_Recipient_Specialty_3,recipient: practice,16131856,0,0.0,0,,,150,False,
+Covered_Recipient_Specialty_4,recipient: practice,16131856,0,0.0,0,,,150,False,
+Covered_Recipient_Specialty_5,recipient: practice,16131856,0,0.0,0,,,150,False,
+Covered_Recipient_Specialty_6,recipient: practice,16131856,0,0.0,0,,,150,False,
+Covered_Recipient_License_State_code1,recipient: practice,16131856,16096287,99.78,59,2,2,2,False,"CA (1,587,191) | FL (1,508,846) | TX (1,307,064)"
+Covered_Recipient_License_State_code2,recipient: practice,16131856,211360,1.31,58,2,2,2,False,"CA (28,288) | FL (15,262) | NY (14,056)"
+Covered_Recipient_License_State_code3,recipient: practice,16131856,63101,0.39,55,2,2,2,False,"TX (4,587) | CA (4,017) | NY (3,825)"
+Covered_Recipient_License_State_code4,recipient: practice,16131856,22941,0.14,54,2,2,2,False,"CA (1,615) | TX (1,561) | NY (1,317)"
+Covered_Recipient_License_State_code5,recipient: practice,16131856,9631,0.06,55,2,2,2,False,CA (825) | IL (546) | VA (542)
+Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name,payer,16131856,16131856,100.0,1719,5,63,200,False,"ABBVIE INC. (1,680,676) | AstraZeneca Pharmaceuticals LP (595,345) | Pfizer Inc. (568,780)"
+Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID,payer,16131856,16131856,100.0,1719,12,12,38,False,"100000000204 (1,682,658) | 100000000146 (555,048) | 100000000286 (549,896)"
+Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name,payer,16131856,16131856,100.0,1802,5,63,200,False,"ABBVIE INC. (1,680,676) | AstraZeneca Pharmaceuticals LP (555,048) | PFIZER INC. (549,896)"
+Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_State,payer,16131856,16075562,99.65,48,2,2,2,False,"NJ (3,277,735) | IL (2,293,190) | CA (1,911,796)"
+Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Country,payer,16131856,16131856,100.0,27,5,20,50,False,"United States (16,075,562) | Iceland (21,800) | Great Britain (UK) (11,941)"
+Total_Amount_of_Payment_USDollars,payment,16131856,16131856,100.0,126741,4,12,33,False,"125.00 (52,002) | 25.00 (33,504) | 20.00 (22,483)"
+Date_of_Payment,payment,16131856,16131856,100.0,373,10,10,12,False,"11/13/2025 (88,246) | 11/19/2025 (86,437) | 11/12/2025 (86,063)"
+Number_of_Payments_Included_in_Total_Amount,payment,16131856,16131856,100.0,93,1,3,10,False,"1 (16,075,832) | 2 (20,838) | 3 (7,029)"
+Form_of_Payment_or_Transfer_of_Value,payment,16131856,16131856,100.0,6,5,52,100,False,"In-kind items and services (13,911,080) | Cash or cash equivalent (2,220,038) | Stock, stock option, or any other ownership interest (287)"
+Nature_of_Payment_or_Transfer_of_Value,payment,16131856,16131856,100.0,16,4,146,200,False,"Food and Beverage (14,764,648) | Travel and Lodging (623,496) | Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program (249,154)"
+City_of_Travel,payment: travel,16131856,623496,3.86,10536,1,46,100,False,"Chicago (15,626) | Naples (14,799) | Dallas (13,846)"
+State_of_Travel,payment: travel,16131856,606990,3.76,142,1,19,25,False,"FL (76,816) | TX (74,758) | CA (70,247)"
+Country_of_Travel,payment: travel,16131856,623496,3.86,99,4,39,50,False,"United States (606,250) | Germany (2,037) | Ireland (1,681)"
+Physician_Ownership_Indicator,flags,16131856,13547976,83.98,2,2,3,3,False,"No (13,540,805) | Yes (7,171)"
+Third_Party_Payment_Recipient_Indicator,flags,16131856,16131856,100.0,3,6,22,30,False,"No Third Party Payment (15,964,985) | Entity (124,709) | Individual (42,162)"
+Name_of_Third_Party_Entity_Receiving_Payment_or_Transfer_of_Value,flags,16131856,124709,0.77,16210,1,105,200,False,"UNITED UATP (1,197) | I RIDE TRANSPORTATION (808) | Wink Productions (623)"
+Charity_Indicator,flags,16131856,4237493,26.27,2,2,3,3,False,"No (4,237,134) | Yes (359)"
+Third_Party_Equals_Covered_Recipient_Indicator,flags,16131856,166871,1.03,2,2,3,3,False,"No (130,659) | Yes (36,212)"
+Contextual_Information,free text,16131856,903189,5.6,129910,1,498,2083,False,(withheld: personal column)
+Delay_in_Publication_Indicator,record status,16131856,16131856,100.0,1,2,2,3,False,"No (16,131,856)"
+Record_ID,record status,16131856,16131856,100.0,16818851,10,10,38,False,1173450732 (1) | 1173451930 (1) | 1173599281 (1)
+Dispute_Status_for_Publication,record status,16131856,16131856,100.0,2,2,3,3,False,"No (16,131,551) | Yes (305)"
+Related_Product_Indicator,product,16131856,16131856,100.0,2,2,3,3,False,"Yes (15,100,964) | No (1,030,892)"
+Covered_or_Noncovered_Indicator_1,product,16131856,15100964,93.61,2,7,11,20,False,"Covered (14,685,656) | Non-Covered (415,308)"
+Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1,product,16131856,14838309,91.98,4,4,14,25,False,"Drug (8,934,112) | Device (3,252,629) | Biological (2,574,533)"
+Product_Category_or_Therapeutic_Area_1,product,16131856,14826641,91.91,2422,1,111,150,False,"Immunology (859,000) | NEUROSCIENCE (816,579) | IMMUNOLOGY (678,106)"
+Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1,product,16131856,14825215,91.9,9516,2,261,500,False,"VRAYLAR (378,354) | DUPIXENT (313,124) | TREMFYA (299,036)"
+Associated_Drug_or_Biological_NDC_1,product,16131856,11321303,70.18,1311,12,12,15,False,"61874-115-30 (378,354) | 0024-5914-01 (313,124) | 57894-640-01 (299,036)"
+Associated_Device_or_Medical_Supply_PDI_1,product,16131856,2468601,15.3,5429,3,19,50,False,"00858637005017 (87,138) | 00357599819002 (62,553) | 10810098650141 (61,079)"
+Covered_or_Noncovered_Indicator_2,product,16131856,2406567,14.92,2,7,11,20,False,"Covered (2,330,567) | Non-Covered (76,000)"
+Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2,product,16131856,2343762,14.53,4,4,14,25,False,"Drug (1,492,316) | Biological (542,143) | Device (306,716)"
+Product_Category_or_Therapeutic_Area_2,product,16131856,2337971,14.49,733,2,111,150,False,"NEUROSCIENCE (242,854) | PAIN (197,406) | IMMUNOLOGY (180,684)"
+Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2,product,16131856,2345512,14.54,2787,2,78,500,False,"ZEPBOUND (143,340) | ZAVZPRET (135,069) | UBRELVY (132,214)"
+Associated_Drug_or_Biological_NDC_2,product,16131856,2021639,12.53,561,12,12,15,False,"0002-2457-80 (143,340) | 0069-3500-02 (135,069) | 0023-6501-10 (132,214)"
+Associated_Device_or_Medical_Supply_PDI_2,product,16131856,275657,1.71,2074,6,17,50,False,"05694310961554 (21,800) | 00850291007154 (15,788) | 00816305024838 (11,723)"
+Covered_or_Noncovered_Indicator_3,product,16131856,545377,3.38,2,7,11,20,False,"Covered (525,949) | Non-Covered (19,428)"
+Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3,product,16131856,530655,3.29,4,4,14,25,False,"Drug (232,793) | Device (166,618) | Biological (130,529)"
+Product_Category_or_Therapeutic_Area_3,product,16131856,529226,3.28,554,2,111,150,False,"CNS (98,054) | VACCINES (63,120) | ONCOLOGY (32,232)"
+Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3,product,16131856,529049,3.28,1856,2,76,500,False,"ARISTADA (76,155) | ABRYSVO (46,173) | SIMPONI ARIA (23,201)"
+Associated_Drug_or_Biological_NDC_3,product,16131856,360248,2.23,350,12,12,15,False,"65757-403-03 (76,155) | 0069-0344-01 (46,173) | 57894-350-01 (23,201)"
+Associated_Device_or_Medical_Supply_PDI_3,product,16131856,141572,0.88,1662,9,17,50,False,"05694310961134 (21,800) | 10381780032472 (11,163) | 00850050080206 (9,690)"
+Covered_or_Noncovered_Indicator_4,product,16131856,293093,1.82,2,7,11,20,False,"Covered (283,472) | Non-Covered (9,621)"
+Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4,product,16131856,285308,1.77,4,4,14,25,False,"Drug (117,724) | Device (117,150) | Biological (49,788)"
+Product_Category_or_Therapeutic_Area_4,product,16131856,285272,1.77,404,2,111,150,False,"CNS (98,050) | Wound Care (24,478) | Immunology (23,272)"
+Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4,product,16131856,283935,1.76,1210,2,78,500,False,"ARISTADA (76,155) | STELARA (23,217) | LYBALVI (21,895)"
+Associated_Drug_or_Biological_NDC_4,product,16131856,165174,1.02,189,12,12,15,False,"65757-404-03 (76,155) | 57894-060-03 (23,217) | 65757-651-42 (21,895)"
+Associated_Device_or_Medical_Supply_PDI_4,product,16131856,89195,0.55,1096,10,16,50,False,"05694310961011 (21,800) | 10381780000617 (11,163) | 00818806020029 (5,542)"
+Covered_or_Noncovered_Indicator_5,product,16131856,189161,1.17,2,7,11,20,False,"Covered (184,726) | Non-Covered (4,435)"
+Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5,product,16131856,185015,1.15,4,4,14,25,False,"Device (89,121) | Drug (82,856) | Biological (12,419)"
+Product_Category_or_Therapeutic_Area_5,product,16131856,184999,1.15,305,2,111,150,False,"CNS (76,155) | Wound Care (24,332) | Recon-Skin and Wound (14,063)"
+Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5,product,16131856,184966,1.15,695,2,74,500,False,"LYBALVI (72,034) | Kerecis SurgiClose (21,800) | PRIMATRIX (11,119)"
+Associated_Drug_or_Biological_NDC_5,product,16131856,93098,0.58,98,12,12,15,False,"65757-652-42 (72,034) | 72245-682-10 (4,911) | 65757-500-03 (4,121)"
+Associated_Device_or_Medical_Supply_PDI_5,product,16131856,66594,0.41,646,12,16,50,False,"05694310963916 (21,800) | 10381780113744 (11,119) | 00818806021583 (5,008)"
+Program_Year,record status,16131856,16131856,100.0,1,4,4,4,False,"2025 (16,131,856)"
+Payment_Publication_Date,record status,16131856,16131856,100.0,1,10,10,12,False,"06/30/2026 (16,131,856)"

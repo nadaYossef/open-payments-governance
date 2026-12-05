@@ -1,0 +1,57 @@
+{
+  "method": "Splink 5 (Fellegi-Sunter), DuckDB backend; comparisons: first/last name Jaro-Winkler, city, state, ZIP5 exact; trained on the data (u by random sampling, m by EM)",
+  "recipients_without_npi": 2104,
+  "records_without_npi": 6669,
+  "evaluation_recipients": 5000,
+  "evaluation": [
+    {
+      "threshold": 0.5,
+      "suggested": 4130,
+      "correct": 3283,
+      "precision_pct": 79.49,
+      "recall_pct": 65.66
+    },
+    {
+      "threshold": 0.8,
+      "suggested": 4130,
+      "correct": 3283,
+      "precision_pct": 79.49,
+      "recall_pct": 65.66
+    },
+    {
+      "threshold": 0.9,
+      "suggested": 3746,
+      "correct": 2902,
+      "precision_pct": 77.47,
+      "recall_pct": 58.04
+    },
+    {
+      "threshold": 0.95,
+      "suggested": 3746,
+      "correct": 2902,
+      "precision_pct": 77.47,
+      "recall_pct": 58.04
+    },
+    {
+      "threshold": 0.99,
+      "suggested": 2859,
+      "correct": 2850,
+      "precision_pct": 99.69,
+      "recall_pct": 57.0
+    }
+  ],
+  "first_name_rule": true,
+  "wrong_at_threshold": {
+    "wrong_pairs": 9,
+    "first_name_equal_pct": 100.0,
+    "last_name_equal_pct": 55.6,
+    "city_equal_pct": 100.0,
+    "state_equal_pct": 100.0,
+    "zip5_equal_pct": 100.0,
+    "true_npi_is_a_candidate_pct": 100.0
+  },
+  "suggest_threshold": 0.99,
+  "suggested_recipients": 205,
+  "suggested_records": 533,
+  "deterministic_fill_records": 576
+}

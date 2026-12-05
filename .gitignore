@@ -1,0 +1,18 @@
+# data never goes in git: sources are downloaded by ingest/download_sources.py and verified by SHA-256
+data/
+*.duckdb
+*.duckdb.wal
+*.zip
+.tmp/
+
+# dbt build output
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# python
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc

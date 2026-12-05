@@ -1,0 +1,319 @@
+{
+  "name": "stg_general_payments",
+  "id": "bc2972d0-0b21-4491-bd5b-4eb420aab92b",
+  "expectations": [
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "record_id"
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "primary key"
+      },
+      "id": "39b741da-693f-413e-91d9-097a9e05971e",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "amount_usd"
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "every record has a value"
+      },
+      "id": "558eb4b0-fd10-4340-b9cf-951be1b2f495",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "payment_date"
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "every record has a date"
+      },
+      "id": "ae49e08c-d430-45f7-b521-bb5dd230e376",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "payer_id"
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "every record has a payer"
+      },
+      "id": "6b4a2104-3f5a-4888-8c08-f532d1d186ff",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "recipient_npi",
+        "mostly": 0.99
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "NPI is the join key to the registry; teaching hospitals have none (ISS-012)"
+      },
+      "id": "f1c079ae-9fc6-4d7b-b7c6-327837543a8e",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "recipient_state",
+        "mostly": 0.99
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "state for US recipients; foreign addresses have none"
+      },
+      "id": "be384933-0fa7-4150-9ac4-a6cfd182b58b",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "amount_usd",
+        "min_value": 0.01,
+        "max_value": 1000000000.0
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "positive, below a sanity ceiling"
+      },
+      "id": "f73a9065-d677-45f2-b7bf-57aacd2e55ee",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "payment_date",
+        "min_value": "2025-01-01",
+        "max_value": "2025-12-31"
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "inside program year 2025"
+      },
+      "id": "fc531907-dd60-41f0-986a-c5b6c57ed837",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "change_type",
+        "value_set": [
+          "NEW",
+          "ADD"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "reviewed spellings (ISS-001)"
+      },
+      "id": "9fed9bf1-2e03-44a9-ba93-abbb8a307c6a",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "recipient_type",
+        "value_set": [
+          "physician",
+          "non_physician_practitioner",
+          "teaching_hospital"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "three covered recipient types"
+      },
+      "id": "9add2d88-771e-4608-8581-cc6901323987",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "recipient_state",
+        "value_set": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY",
+          "DC",
+          "PR",
+          "VI",
+          "GU",
+          "AS",
+          "MP",
+          "AA",
+          "AE",
+          "AP"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "US state, DC, territory or military code"
+      },
+      "id": "7c7cc553-c112-42f7-99c3-1fdbd9e197d3",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_value_lengths_to_equal",
+      "kwargs": {
+        "column": "recipient_zip5",
+        "mostly": 0.999,
+        "value": 5.0
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "5-digit ZIP"
+      },
+      "id": "b2f1373f-07b6-423d-bc2b-d8c3d711d0ff",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_value_lengths_to_equal",
+      "kwargs": {
+        "column": "recipient_npi",
+        "value": 10.0
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "NPIs are 10 digits"
+      },
+      "id": "e5cafb67-59be-41b8-8a6c-c9edeb4961da",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "payment_form",
+        "value_set": [
+          "In-kind items and services",
+          "Cash or cash equivalent",
+          "Stock",
+          "Stock option",
+          "Stock, stock option, or any other ownership interest",
+          "Dividend, profit or other return on investment"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "CMS form list"
+      },
+      "id": "27f95bdf-5354-4a68-89dd-8ec47887afff",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_unique",
+      "kwargs": {
+        "column": "record_id"
+      },
+      "meta": {
+        "dimension": "uniqueness",
+        "why": "one row per record"
+      },
+      "id": "26bec646-1275-4fda-b00d-0445eda6497b",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "program_year",
+        "value_set": [
+          2025
+        ]
+      },
+      "meta": {
+        "dimension": "consistency",
+        "why": "file is PY2025 only"
+      },
+      "id": "ced1acda-b42d-4291-bce2-5dc6e7a2e449",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_pair_values_a_to_be_greater_than_b",
+      "kwargs": {
+        "column_A": "publication_date",
+        "column_B": "payment_date"
+      },
+      "meta": {
+        "dimension": "consistency",
+        "why": "published after it was paid"
+      },
+      "id": "2547015e-b088-4e2a-9242-89d13cb7a269",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "publication_date",
+        "min_value": "2026-06-30",
+        "max_value": "2026-06-30"
+      },
+      "meta": {
+        "dimension": "timeliness",
+        "why": "all records in the 30 June 2026 publication"
+      },
+      "id": "c85a2886-54b6-4caa-b98f-99957e0a236c",
+      "severity": "critical"
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "notes": null
+}

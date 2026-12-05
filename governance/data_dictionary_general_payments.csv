@@ -1,0 +1,92 @@
+position,column_name,group,description,cms_data_type,cms_max_length,cms_example,notes
+1,Change_Type,record status,"Status of the record versus the previous publication: NEW, ADDED, CHANGED or UNCHANGED.",Text,9,NEW,"PY2025 initial file (full check): 16,126,871 NEW + 4,985 ADD. CMS Table 2 says ADD, Appendix B ADDED, README says all NEW (ISS-001)."
+2,Covered_Recipient_Type,recipient,"Whether the recipient is a physician, a non-physician practitioner (NPP) or a teaching hospital.",Text,55,Covered Recipient Physician,Real values: Covered Recipient Physician / Covered Recipient Non-Physician Practitioner / Covered Recipient Teaching Hospital.
+3,Teaching_Hospital_CCN,recipient: hospital,CMS Certification Number of the receiving teaching hospital.,Text,6,330024,Blank for individual recipients.
+4,Teaching_Hospital_ID,recipient: hospital,Open Payments system ID of the receiving teaching hospital.,int8,38,1000000999,
+5,Teaching_Hospital_Name,recipient: hospital,Teaching hospital name as on the CMS teaching hospital list.,Text,50,Healthy Heart Hospital,
+6,Covered_Recipient_Profile_ID,recipient: person,Open Payments system ID of the physician/NPP profile. Stable across program years.,int8,38,1000000378,
+7,Covered_Recipient_NPI,recipient: person,National Provider Identifier of the individual (not their group).,Text (digits),10,2495351826,Join key to NPPES. 10 digits with a Luhn check digit (validated in stage 3).
+8,Covered_Recipient_First_Name,recipient: person,First name as reported by the paying company.,Text,50,John,
+9,Covered_Recipient_Middle_Name,recipient: person,Middle name as reported by the paying company.,Text,50,A,
+10,Covered_Recipient_Last_Name,recipient: person,Last name as reported by the paying company.,Text,50,Smith,
+11,Covered_Recipient_Name_Suffix,recipient: person,Name suffix as reported by the paying company.,Text,25,III,
+12,Recipient_Primary_Business_Street_Address_Line1,recipient: address,"Primary practice/business street address, line 1.",Text,115,7500 Security Blvd.,
+13,Recipient_Primary_Business_Street_Address_Line2,recipient: address,"Primary practice/business street address, line 2.",Text,115,Suite 100,
+14,Recipient_City,recipient: address,Primary practice/business city.,Text,50,Baltimore,
+15,Recipient_State,recipient: address,"Primary practice/business state or territory (2 letters), US addresses only.",Text,2,MD,
+16,Recipient_Zip_Code,recipient: address,ZIP or ZIP+4 of the primary practice/business location.,Text,10,21244-3712,Mixed 5- and 9-digit formats expected.
+17,Recipient_Country,recipient: address,Country of the primary practice/business address.,Text,50,United States,
+18,Recipient_Province,recipient: address,"Province, for addresses outside the US.",Text,35,Manitoba,
+19,Recipient_Postal_Code,recipient: address,"International postal code, for addresses outside the US.",Text,20,5600098,
+20,Covered_Recipient_Primary_Type_1,recipient: practice,"Type of medicine practised, slot 1 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,
+21,Covered_Recipient_Primary_Type_2,recipient: practice,"Type of medicine practised, slot 2 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,Accepted from PY2021.
+22,Covered_Recipient_Primary_Type_3,recipient: practice,"Type of medicine practised, slot 3 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,Accepted from PY2021.
+23,Covered_Recipient_Primary_Type_4,recipient: practice,"Type of medicine practised, slot 4 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,Accepted from PY2021.
+24,Covered_Recipient_Primary_Type_5,recipient: practice,"Type of medicine practised, slot 5 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,Accepted from PY2021.
+25,Covered_Recipient_Primary_Type_6,recipient: practice,"Type of medicine practised, slot 6 of 6 (e.g. Medical Doctor, Physician Assistant).",Text,50,Medical Doctor,Accepted from PY2021.
+26,Covered_Recipient_Specialty_1,recipient: practice,"Specialty from the provider taxonomy list, slot 1 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+27,Covered_Recipient_Specialty_2,recipient: practice,"Specialty from the provider taxonomy list, slot 2 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+28,Covered_Recipient_Specialty_3,recipient: practice,"Specialty from the provider taxonomy list, slot 3 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+29,Covered_Recipient_Specialty_4,recipient: practice,"Specialty from the provider taxonomy list, slot 4 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+30,Covered_Recipient_Specialty_5,recipient: practice,"Specialty from the provider taxonomy list, slot 5 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+31,Covered_Recipient_Specialty_6,recipient: practice,"Specialty from the provider taxonomy list, slot 6 of 6, levels joined by '|'.",Text,150,Allopathic & Osteopathic Physicians|Obstetrics & Gynecology,Accepted from PY2021.
+32,Covered_Recipient_License_State_code1,recipient: practice,"State of a medical licence, slot 1 of 5 (2 letters).",Text,2,MA,
+33,Covered_Recipient_License_State_code2,recipient: practice,"State of a medical licence, slot 2 of 5 (2 letters).",Text,2,MA,
+34,Covered_Recipient_License_State_code3,recipient: practice,"State of a medical licence, slot 3 of 5 (2 letters).",Text,2,MA,
+35,Covered_Recipient_License_State_code4,recipient: practice,"State of a medical licence, slot 4 of 5 (2 letters).",Text,2,MA,
+36,Covered_Recipient_License_State_code5,recipient: practice,"State of a medical licence, slot 5 of 5 (2 letters).",Text,2,MA,
+37,Submitting_Applicable_Manufacturer_or_Applicable_GPO_Name,payer,Name of the company that SUBMITTED the record (may differ from the payer).,Text,200,ABCDE Manufacturing,
+38,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID,payer,Open Payments system ID of the company that MADE the payment.,int8,38,1000000049,
+39,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Name,payer,Name of the company that made the payment.,Text,200,ABCDE Manufacturing,
+40,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_State,payer,State of the paying company.,Text,2,VA,
+41,Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_Country,payer,Country of the paying company.,Text,50,United States,
+42,Total_Amount_of_Payment_USDollars,payment,US dollar value of the payment or transfer of value.,"numeric(30,2)",33,1978.00,"CMS document writes '..._US Dollars' (with a space); the file header has no space (ISS-004). All rows numeric and > 0; sum $3,923,550,962.80 = CMS headline $3.92B; top 10 rows = 16.9% of dollars (ISS-010)."
+43,Date_of_Payment,payment,"Date of a single payment, or of the FIRST payment when several are reported together.",Date MM/DD/YYYY,12,04/01/2015,Must fall inside the program year.
+44,Number_of_Payments_Included_in_Total_Amount,payment,How many separate payments the total amount covers.,Text (digits),10,1,
+45,Form_of_Payment_or_Transfer_of_Value,payment,"How the value was given (cash, in-kind items and services, stock, ...).",Text,100,In-kind items and services,
+46,Nature_of_Payment_or_Transfer_of_Value,payment,"What the payment was for (food and beverage, consulting fee, travel and lodging, ...).",Text,200,Consulting Fee,
+47,City_of_Travel,payment: travel,"Destination city, for travel and lodging payments.",Text,100,San Diego,
+48,State_of_Travel,payment: travel,"Destination state, for travel and lodging payments.",Text,25,CA,
+49,Country_of_Travel,payment: travel,"Destination country, for travel and lodging payments.",Text,50,United States,
+50,Physician_Ownership_Indicator,flags,Whether the physician (not family) holds ownership/investment in the paying company.,Text,3,No,
+51,Third_Party_Payment_Recipient_Indicator,flags,Whether the value went to a third party at the recipient's request.,Text,30,Entity,
+52,Name_of_Third_Party_Entity_Receiving_Payment_or_Transfer_of_Value,flags,Name of the third party that received the value.,Text,200,EDCBA Manufacturing,
+53,Charity_Indicator,flags,Whether the third party is a charity.,Text,3,No,
+54,Third_Party_Equals_Covered_Recipient_Indicator,flags,Whether the third party is itself a covered recipient.,Text,3,No,
+55,Contextual_Information,free text,Optional free text from the reporting company about the payment.,Text,2083,Transfer made to promote the use of the product,"5.6% filled. Can name a person (ISS-011): values withheld in profiles, scanned with Presidio in stage 3."
+56,Delay_in_Publication_Indicator,record status,Whether the company asked to delay publication.,Text,3,No,
+57,Record_ID,record status,System ID of the payment record. Primary key of this file.,int8,38,100000000241,"Must be unique and not null: checked exactly on the full file (16,131,856 distinct, 0 blank)."
+58,Dispute_Status_for_Publication,record status,Whether the recipient disputes the record.,Text,3,Yes,
+59,Related_Product_Indicator,product,Whether the payment relates to one or more products.,Text,3,Yes,Real values Yes / No; the CMS example 'Y' is wrong (ISS-004).
+60,Covered_or_Noncovered_Indicator_1,product,Product 1 of 5: covered or non-covered under the Open Payments rule.,Text,20,Covered,
+61,Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_1,product,"Product 1 of 5: drug, biological, device or medical supply.",Text,25,Drug,
+62,Product_Category_or_Therapeutic_Area_1,product,Product 1 of 5: category or therapeutic area.,Text,150,Endocrinology,
+63,Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_1,product,Product 1 of 5: marketed name.,Text,500,Sample Drug 1,
+64,Associated_Drug_or_Biological_NDC_1,product,"Product 1 of 5: National Drug Code, for drugs and biologicals.",Text,15,3698-7272-61,CMS examples mix NDC formats (4-4-2 and 5-3-2).
+65,Associated_Device_or_Medical_Supply_PDI_1,product,"Product 1 of 5: Primary Device Identifier, for devices and supplies.",Text,50,00848657000260,Collected from PY2021.
+66,Covered_or_Noncovered_Indicator_2,product,Product 2 of 5: covered or non-covered under the Open Payments rule.,Text,20,Covered,
+67,Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_2,product,"Product 2 of 5: drug, biological, device or medical supply.",Text,25,Drug,
+68,Product_Category_or_Therapeutic_Area_2,product,Product 2 of 5: category or therapeutic area.,Text,150,Endocrinology,
+69,Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_2,product,Product 2 of 5: marketed name.,Text,500,Sample Drug 2,
+70,Associated_Drug_or_Biological_NDC_2,product,"Product 2 of 5: National Drug Code, for drugs and biologicals.",Text,15,3698-7272-61,CMS examples mix NDC formats (4-4-2 and 5-3-2).
+71,Associated_Device_or_Medical_Supply_PDI_2,product,"Product 2 of 5: Primary Device Identifier, for devices and supplies.",Text,50,00848657000260,Collected from PY2021.
+72,Covered_or_Noncovered_Indicator_3,product,Product 3 of 5: covered or non-covered under the Open Payments rule.,Text,20,Covered,
+73,Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_3,product,"Product 3 of 5: drug, biological, device or medical supply.",Text,25,Drug,
+74,Product_Category_or_Therapeutic_Area_3,product,Product 3 of 5: category or therapeutic area.,Text,150,Endocrinology,
+75,Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_3,product,Product 3 of 5: marketed name.,Text,500,Sample Drug 3,
+76,Associated_Drug_or_Biological_NDC_3,product,"Product 3 of 5: National Drug Code, for drugs and biologicals.",Text,15,3698-7272-61,CMS examples mix NDC formats (4-4-2 and 5-3-2).
+77,Associated_Device_or_Medical_Supply_PDI_3,product,"Product 3 of 5: Primary Device Identifier, for devices and supplies.",Text,50,00848657000260,Collected from PY2021.
+78,Covered_or_Noncovered_Indicator_4,product,Product 4 of 5: covered or non-covered under the Open Payments rule.,Text,20,Covered,
+79,Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_4,product,"Product 4 of 5: drug, biological, device or medical supply.",Text,25,Drug,
+80,Product_Category_or_Therapeutic_Area_4,product,Product 4 of 5: category or therapeutic area.,Text,150,Endocrinology,
+81,Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_4,product,Product 4 of 5: marketed name.,Text,500,Sample Drug 4,
+82,Associated_Drug_or_Biological_NDC_4,product,"Product 4 of 5: National Drug Code, for drugs and biologicals.",Text,15,3698-7272-61,CMS examples mix NDC formats (4-4-2 and 5-3-2).
+83,Associated_Device_or_Medical_Supply_PDI_4,product,"Product 4 of 5: Primary Device Identifier, for devices and supplies.",Text,50,00848657000260,Collected from PY2021.
+84,Covered_or_Noncovered_Indicator_5,product,Product 5 of 5: covered or non-covered under the Open Payments rule.,Text,20,Covered,
+85,Indicate_Drug_or_Biological_or_Device_or_Medical_Supply_5,product,"Product 5 of 5: drug, biological, device or medical supply.",Text,25,Drug,
+86,Product_Category_or_Therapeutic_Area_5,product,Product 5 of 5: category or therapeutic area.,Text,150,Endocrinology,
+87,Name_of_Drug_or_Biological_or_Device_or_Medical_Supply_5,product,Product 5 of 5: marketed name.,Text,500,Sample Drug 5,
+88,Associated_Drug_or_Biological_NDC_5,product,"Product 5 of 5: National Drug Code, for drugs and biologicals.",Text,15,3698-7272-61,CMS examples mix NDC formats (4-4-2 and 5-3-2).
+89,Associated_Device_or_Medical_Supply_PDI_5,product,"Product 5 of 5: Primary Device Identifier, for devices and supplies.",Text,50,00848657000260,Collected from PY2021.
+90,Program_Year,record status,"Year the payment occurred, as reported by the company.",Text (digits),4,2025,Should be 2025 for every row of this file.
+91,Payment_Publication_Date,record status,Scheduled publication date of the record.,Date MM/DD/YYYY,12,06/30/2026,

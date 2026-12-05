@@ -1,0 +1,95 @@
+tool,table,check,dimension,rows_checked,failing_rows,pass_pct,threshold_pct,status,note
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (record_id),completeness,16131856,0,100,100.0,pass,primary key
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_unique (record_id),uniqueness,16131856,0,100,100.0,pass,one row per record
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (amount_usd),completeness,16131856,0,100,100.0,pass,every record has a value
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_between (amount_usd),validity,16131856,0,100,100.0,pass,"positive, below a sanity ceiling"
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (payment_date),completeness,16131856,0,100,100.0,pass,every record has a date
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_between (payment_date),validity,16131856,0,100,100.0,pass,inside program year 2025
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (payer_id),completeness,16131856,0,100,100.0,pass,every record has a payer
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (recipient_npi),completeness,16131856,42823,99.7345,99.0,pass,NPI is the join key to the registry; teaching hospitals have none (ISS-012)
+great_expectations,staging.stg_general_payments,expect_column_value_lengths_to_equal (recipient_npi),validity,16131856,0,100,100.0,pass,NPIs are 10 digits
+great_expectations,staging.stg_general_payments,expect_column_values_to_not_be_null (recipient_state),completeness,16131856,493,99.9969,99.0,pass,state for US recipients; foreign addresses have none
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_in_set (recipient_state),validity,16131856,0,100,100.0,pass,"US state, DC, territory or military code"
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_in_set (change_type),validity,16131856,0,100,100.0,pass,reviewed spellings (ISS-001)
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_in_set (recipient_type),validity,16131856,0,100,100.0,pass,three covered recipient types
+great_expectations,staging.stg_general_payments,expect_column_value_lengths_to_equal (recipient_zip5),validity,16131856,0,100,99.9,pass,5-digit ZIP
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_in_set (payment_form),validity,16131856,0,100,100.0,pass,CMS form list
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_in_set (program_year),consistency,16131856,0,100,100.0,pass,file is PY2025 only
+great_expectations,staging.stg_general_payments,expect_column_pair_values_a_to_be_greater_than_b (publication_date > payment_date),consistency,16131856,0,100,100.0,pass,published after it was paid
+great_expectations,staging.stg_general_payments,expect_column_values_to_be_between (publication_date),timeliness,16131856,0,100,100.0,pass,all records in the 30 June 2026 publication
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_not_be_null (npi),completeness,9891116,0,100,100.0,pass,primary key
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_be_unique (npi),uniqueness,9891116,0,100,100.0,pass,one row per NPI
+great_expectations,staging.stg_nppes_providers,expect_column_value_lengths_to_equal (npi),validity,9891116,0,100,100.0,pass,NPIs are 10 digits
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_be_in_set (entity_type),validity,9891116,0,100,100.0,pass,"1 = individual, 2 = organisation"
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_not_be_null (entity_type),completeness,9891116,360013,96.3602,95.0,pass,blank only for deactivated NPIs
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_be_in_set (practice_state),validity,9891116,4951,99.9481,99.0,pass,US practice location
+great_expectations,staging.stg_nppes_providers,expect_column_pair_values_a_to_be_greater_than_b (last_update_date > enumeration_date),consistency,9891116,0,100,100.0,pass,updated on or after the NPI was issued
+great_expectations,staging.stg_nppes_providers,expect_column_values_to_be_between (last_update_date),timeliness,9891116,0,100,100.0,pass,no update dated after the November 2026 file
+python,marts.rpt_npi_validation,accuracy: check_digit_ok (distinct NPIs),accuracy,1020608,0,100,100.0,pass,NPI passes the CMS check digit
+python,marts.rpt_npi_validation,accuracy: check_digit_ok (payment records),accuracy,16089033,0,100,100.0,pass,NPI passes the CMS check digit
+python,marts.rpt_npi_validation,accuracy: in_registry (distinct NPIs),accuracy,1020608,4,99.9996,99.99,pass,NPI exists in NPPES
+python,marts.rpt_npi_validation,accuracy: in_registry (payment records),accuracy,16089033,20,99.9999,99.99,pass,NPI exists in NPPES
+python,marts.rpt_npi_validation,accuracy: registry_details_published (distinct NPIs),accuracy,1020608,2800,99.7257,99.0,pass,registry publishes the NPI's details (not a redacted deactivated row)
+python,marts.rpt_npi_validation,accuracy: registry_details_published (payment records),accuracy,16089033,17049,99.894,99.0,pass,registry publishes the NPI's details (not a redacted deactivated row)
+python,marts.rpt_npi_validation,accuracy: registered_as_individual (distinct NPIs),accuracy,1020608,0,100,99.9,pass,"NPI belongs to a person, not an organisation"
+python,marts.rpt_npi_validation,accuracy: registered_as_individual (payment records),accuracy,16089033,0,100,99.9,pass,"NPI belongs to a person, not an organisation"
+python,marts.rpt_npi_validation,accuracy: issued_before_first_payment (distinct NPIs),accuracy,1020608,3211,99.6845,99.9,fail,NPI issued on or before the first payment
+python,marts.rpt_npi_validation,accuracy: issued_before_first_payment (payment records),accuracy,16089033,29394,99.8171,99.9,fail,NPI issued on or before the first payment
+python,marts.rpt_npi_validation,accuracy: active_at_last_payment (distinct NPIs),accuracy,1020608,1203,99.8821,99.9,fail,NPI not deactivated at the last payment
+python,marts.rpt_npi_validation,accuracy: active_at_last_payment (payment records),accuracy,16089033,3276,99.9796,99.9,pass,NPI not deactivated at the last payment
+python,marts.rpt_npi_validation,accuracy: state_agrees (distinct NPIs),accuracy,1020608,44194,95.6577,80.0,pass,reported state = registry practice state
+python,marts.rpt_npi_validation,accuracy: state_agrees (payment records),accuracy,16089033,412410,97.434,80.0,pass,reported state = registry practice state
+python,marts.rpt_npi_validation,accuracy: last_name_agrees (distinct NPIs),accuracy,1020608,23717,97.6698,95.0,pass,reported last name = registry last name
+python,marts.rpt_npi_validation,accuracy: last_name_agrees (payment records),accuracy,16089033,364801,97.7302,95.0,pass,reported last name = registry last name
+dbt,free_text_redacted,not_null (text_md5),completeness,,0,,,pass,
+dbt,npi_match_suggestions,not_null (record_id),completeness,,0,,,pass,
+dbt,nppes_providers,not_null (NPI),completeness,,0,,,pass,
+dbt,op_general_payments,not_null (Record_ID),completeness,,0,,,pass,
+dbt,free_text_redacted,unique (text_md5),uniqueness,,0,,,pass,
+dbt,npi_match_suggestions,unique (record_id),uniqueness,,0,,,pass,
+dbt,nppes_providers,unique (NPI),uniqueness,,0,,,pass,
+dbt,stg_general_payments,accepted_values (change_type),validity,,0,,,pass,
+dbt,stg_general_payments,accepted_values (nature_group),validity,,0,,,pass,
+dbt,stg_general_payments,accepted_values (program_year),validity,,0,,,pass,
+dbt,stg_general_payments,accepted_values (recipient_type),validity,,0,,,pass,
+dbt,stg_general_payments,assert_amount_positive,validity,,0,,,pass,
+dbt,stg_general_payments,assert_individuals_have_npi,completeness,,7254,,,warn,
+dbt,stg_general_payments,assert_large_payments_reviewed,accuracy,,0,,,pass,
+dbt,stg_general_payments,assert_npi_format,validity,,0,,,pass,
+dbt,stg_general_payments,assert_payment_date_in_program_year,consistency,,0,,,pass,
+dbt,stg_general_payments,assert_total_reconciles_to_cms,accuracy,,0,,,pass,
+dbt,stg_general_payments,assert_typing_lost_nothing,validity,,0,,,pass,
+dbt,stg_general_payments,not_null (amount_usd),completeness,,0,,,pass,
+dbt,stg_general_payments,not_null (payer_id),completeness,,0,,,pass,
+dbt,stg_general_payments,not_null (payment_date),completeness,,0,,,pass,
+dbt,stg_general_payments,not_null (payments_in_record),completeness,,0,,,pass,
+dbt,stg_general_payments,not_null (recipient_type),completeness,,0,,,pass,
+dbt,stg_general_payments,not_null (record_id),completeness,,0,,,pass,
+dbt,stg_general_payments,unique (record_id),uniqueness,,0,,,pass,
+dbt,stg_nppes_providers,accepted_values (entity_type),validity,,0,,,pass,
+dbt,stg_nppes_providers,not_null (npi),completeness,,0,,,pass,
+dbt,stg_nppes_providers,unique (npi),uniqueness,,0,,,pass,
+dbt,dim_payer,not_null (payer_id),completeness,,0,,,pass,
+dbt,dim_payer,unique (payer_id),uniqueness,,0,,,pass,
+dbt,fct_general_payments,not_null (record_id),completeness,,0,,,pass,
+dbt,fct_general_payments,relationships (payer_id),consistency,,0,,,pass,
+dbt,fct_general_payments,unique (record_id),uniqueness,,0,,,pass,
+dbt,k_anonymity_groups,not_null (recipients),completeness,,0,,,pass,
+dbt,recipient_key_map,not_null (npi),completeness,,0,,,pass,
+dbt,recipient_key_map,not_null (recipient_key),completeness,,0,,,pass,
+dbt,recipient_key_map,unique (npi),uniqueness,,0,,,pass,
+dbt,recipient_key_map,unique (recipient_key),uniqueness,,0,,,pass,
+dbt,record_key_map,not_null (record_id),completeness,,0,,,pass,
+dbt,record_key_map,not_null (record_key),completeness,,0,,,pass,
+dbt,record_key_map,unique (record_id),uniqueness,,0,,,pass,
+dbt,record_key_map,unique (record_key),uniqueness,,0,,,pass,
+dbt,rpt_npi_validation,not_null (npi),completeness,,0,,,pass,
+dbt,rpt_npi_validation,unique (npi),uniqueness,,0,,,pass,
+dbt,rpt_nature_summary,not_null (payment_nature),completeness,,0,,,pass,
+dbt,rpt_nature_summary,unique (payment_nature),uniqueness,,0,,,pass,
+dbt,rpt_payer_summary,not_null (payer_id),completeness,,0,,,pass,
+dbt,rpt_payer_summary,unique (payer_id),uniqueness,,0,,,pass,
+dbt,v_payments_masked,assert_shared_columns_classified,privacy,,0,,,pass,
+dbt,v_payments_masked,assert_shared_view_k_anonymity,privacy,,10864,,,warn,
+dbt,v_payments_masked,not_null (record_key),completeness,,0,,,pass,
+dbt,v_payments_masked,unique (record_key),uniqueness,,0,,,pass,

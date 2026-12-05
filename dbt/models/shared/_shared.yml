@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: v_payments_masked
+    description: >
+      SHARED. Every PY2025 general payment with nothing that names a person: names, street address, city and
+      profile id dropped; CMS record id and NPI replaced by salted pseudonyms; ZIP cut to 3 digits; free-text notes redacted by
+      Presidio. Column rules: governance/policy/classification.csv.
+    columns:
+      - name: record_key
+        data_tests: [unique, not_null]

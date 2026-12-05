@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: stg_general_payments
+    description: >
+      One row per PY2025 general payment record, typed. Contains person-level columns (names, street
+      address): restricted layer, not for sharing. Use marts or the masked view (governance.v_payments_masked).
+    columns:
+      - name: record_id
+        description: CMS system id of the record; primary key.
+        data_tests: [unique, not_null]
+      - name: change_type
+        description: NEW or ADD in the initial PY2025 file (ISS-001; the CMS documents disagree on the spelling).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: "{{ var('reviewed_change_types') }}"
+      - name: recipient_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [physician, non_physician_practitioner, teaching_hospital]
+      - name: amount_usd
+        data_tests: [not_null]
+      - name: payment_date
+        data_tests: [not_null]
+      - name: payments_in_record
+        data_tests: [not_null]
+      - name: payer_id
+        data_tests: [not_null]
+      - name: nature_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [royalty_or_licence, acquisition, everyday]
+      - name: program_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["{{ var('program_year') }}"]
+
+  - name: stg_nppes_providers
+    description: NPPES registry, one row per NPI, 16 columns kept of 330.
+    columns:
+      - name: npi
+        data_tests: [unique, not_null]
+      - name: entity_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [individual, organisation]
+
+unit_tests:
+  - name: recipient_type_and_nature_group_labels
+    description: The two labels every report groups by. A CMS wording change must break this, not silently become NULL.
+    model: stg_general_payments
+    given:
+      - input: source('raw', 'op_general_payments')
+        format: csv
+        rows: |
+          Record_ID,Covered_Recipient_Type,Nature_of_Payment_or_Transfer_of_Value,Total_Amount_of_Payment_USDollars,Date_of_Payment
+          1,Covered Recipient Physician,Royalty or License,10.00,01/31/2025
+          2,Covered Recipient Non-Physician Practitioner,Acquisitions,20.50,12/31/2025
+          3,Covered Recipient Teaching Hospital,Food and Beverage,7.25,02/01/2025
+    expect:
+      format: csv
+      rows: |
+        record_id,recipient_type,nature_group,amount_usd,payment_date
+        1,physician,royalty_or_licence,10.00,2025-01-31
+        2,non_physician_practitioner,acquisition,20.50,2025-12-31
+        3,teaching_hospital,everyday,7.25,2025-02-01
+
+  - name: npi_active_status
+    description: Never deactivated, reactivated after deactivation, still deactivated.
+    model: stg_nppes_providers
+    given:
+      - input: source('raw', 'nppes_providers')
+        format: csv
+        rows: |
+          NPI,NPI Deactivation Date,NPI Reactivation Date
+          1000000001,,
+          1000000002,01/15/2020,06/01/2021
+          1000000003,09/12/2016,
+    expect:
+      format: csv
+      rows: |
+        npi,is_active
+        1000000001,true
+        1000000002,true
+        1000000003,false

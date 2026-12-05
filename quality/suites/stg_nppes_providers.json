@@ -1,0 +1,178 @@
+{
+  "name": "stg_nppes_providers",
+  "id": "b83f35cd-a2db-499e-99e2-6b7145961aa5",
+  "expectations": [
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "npi"
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "primary key"
+      },
+      "id": "57bd9b54-bdea-4988-bc2a-65205c190630",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_unique",
+      "kwargs": {
+        "column": "npi"
+      },
+      "meta": {
+        "dimension": "uniqueness",
+        "why": "one row per NPI"
+      },
+      "id": "4c34e812-17bb-4b7b-b278-d58ce0d27149",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_value_lengths_to_equal",
+      "kwargs": {
+        "column": "npi",
+        "value": 10.0
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "NPIs are 10 digits"
+      },
+      "id": "05ad51cf-1a23-48b2-b618-a46f647bd407",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "entity_type",
+        "value_set": [
+          "individual",
+          "organisation"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "1 = individual, 2 = organisation"
+      },
+      "id": "e0678851-7b80-4a37-a173-a9b288c6b6be",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_not_be_null",
+      "kwargs": {
+        "column": "entity_type",
+        "mostly": 0.95
+      },
+      "meta": {
+        "dimension": "completeness",
+        "why": "blank only for deactivated NPIs"
+      },
+      "id": "a2aabab8-995a-44a0-a4aa-f0ff2df60332",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_in_set",
+      "kwargs": {
+        "column": "practice_state",
+        "mostly": 0.99,
+        "value_set": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY",
+          "DC",
+          "PR",
+          "VI",
+          "GU",
+          "AS",
+          "MP",
+          "AA",
+          "AE",
+          "AP"
+        ]
+      },
+      "meta": {
+        "dimension": "validity",
+        "why": "US practice location"
+      },
+      "id": "6bc011c9-4d66-48af-8132-db0e67926361",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_pair_values_a_to_be_greater_than_b",
+      "kwargs": {
+        "column_A": "last_update_date",
+        "column_B": "enumeration_date",
+        "or_equal": true,
+        "ignore_row_if": "either_value_is_missing"
+      },
+      "meta": {
+        "dimension": "consistency",
+        "why": "updated on or after the NPI was issued"
+      },
+      "id": "fdae89b0-24bb-49b3-b085-fe1eec3dd233",
+      "severity": "critical"
+    },
+    {
+      "type": "expect_column_values_to_be_between",
+      "kwargs": {
+        "column": "last_update_date",
+        "max_value": "2026-11-30"
+      },
+      "meta": {
+        "dimension": "timeliness",
+        "why": "no update dated after the November 2026 file"
+      },
+      "id": "b6c6a394-a539-4070-b91f-8da73cfc6d6c",
+      "severity": "critical"
+    }
+  ],
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "notes": null
+}

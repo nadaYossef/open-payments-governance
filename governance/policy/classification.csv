@@ -1,0 +1,94 @@
+column_name,classification,reason,shared_view_rule
+record_id,personal: quasi-identifier,"CMS record id; public, so it joins a masked row back to the named row in the CMS file",replace with record_key (salted pseudonym)
+change_type,public,publication status,keep
+recipient_type,public,physician / practitioner / teaching hospital,keep
+recipient_npi,personal: direct identifier,identifies one person (public registry number but still a direct identifier),replace with recipient_key (salted pseudonym)
+npi,personal: direct identifier,identifies one person,not in shared view
+suggested_npi,personal: direct identifier,identifies one person,not in shared view
+recipient_profile_id,personal: direct identifier,CMS profile id of one person,drop
+teaching_hospital_ccn,public,identifies an institution not a person,keep for teaching hospitals
+teaching_hospital_name,public,institution,keep
+recipient_first_name,personal: direct identifier,name,drop
+recipient_middle_name,personal: direct identifier,name,drop
+recipient_last_name,personal: direct identifier,name,drop
+recipient_name_suffix,personal: direct identifier,name,drop
+first_name,personal: direct identifier,name (NPPES),drop
+middle_name,personal: direct identifier,name (NPPES),drop
+last_name,personal: direct identifier,name (NPPES),drop
+name_suffix,personal: direct identifier,name (NPPES),drop
+recipient_address_line1,personal: direct identifier,street address of one practice,drop
+recipient_address_line2,personal: direct identifier,street address of one practice,drop
+recipient_city,personal: quasi-identifier,with specialty and ZIP can single a person out,drop
+practice_city,personal: quasi-identifier,with specialty and ZIP can single a person out,drop
+recipient_state,personal: quasi-identifier,broad area; safe alone,keep
+practice_state,personal: quasi-identifier,broad area; safe alone,keep
+recipient_zip5,personal: quasi-identifier,small area,generalise to 3 digits (recipient_zip3)
+practice_zip5,personal: quasi-identifier,small area,generalise to 3 digits
+recipient_zip3,personal: quasi-identifier,generalised ZIP,keep
+recipient_country,personal: quasi-identifier,rare countries single people out,keep (US 99.99%)
+recipient_primary_type,personal: quasi-identifier,profession,keep
+recipient_specialty,personal: quasi-identifier,specialty; rare ones + ZIP3 can single out,keep
+credential,personal: quasi-identifier,MD/DO/NP,not in shared view
+taxonomy_code_1,personal: quasi-identifier,specialty code,not in shared view
+taxonomy_1_is_primary,internal,flag,not in shared view
+entity_type,public,individual or organisation,not in shared view
+registry_entity_type,public,individual or organisation,not in shared view
+enumeration_date,personal: quasi-identifier,date an NPI was issued (career start),not in shared view
+deactivation_date,personal: quasi-identifier,can reveal death or retirement,not in shared view
+reactivation_date,personal: quasi-identifier,status history of one person,not in shared view
+last_update_date,internal,registry freshness,not in shared view
+is_active,personal: quasi-identifier,status of one person,not in shared view
+recipient_key,pseudonymous,salted pseudonym of the NPI; reversible only with the restricted key map,keep
+payer_id,public,company id,keep
+payer_name,public,company,keep
+payer_state,public,company location,keep
+payer_country,public,company location,keep
+submitter_name,public,company,keep
+reported_variants,public,count of company name variants,keep
+amount_usd,public,payment value (published by CMS by law),keep
+payment_date,public,published,keep
+payments_in_record,public,published,keep
+payment_form,public,published,keep
+payment_nature,public,published,keep
+nature_group,public,derived label,keep
+travel_city,public,destination,keep
+travel_state,public,destination,keep
+travel_country,public,destination,keep
+is_product_related,public,published,keep
+product_type,public,published,keep
+product_category,public,published,keep
+product_name,public,published,keep
+physician_has_ownership,public,published,keep
+third_party_recipient,public,published,keep
+is_charity,public,published,keep
+is_disputed,public,published,keep
+is_publication_delayed,public,published,keep
+contextual_information,free text: may contain personal data,company notes can name a person (ISS-011),replace with contextual_information_redacted
+contextual_information_redacted,public,Presidio-redacted note,keep
+program_year,public,published,keep
+publication_date,public,published,keep
+_source_file,internal,lineage,keep
+_load_id,internal,lineage,keep
+records,public,aggregate count,keep
+distinct_npis,public,aggregate count,keep
+total_usd,public,aggregate,keep
+everyday_usd,public,aggregate,keep
+deals_usd,public,aggregate,keep
+median_usd,public,aggregate,keep
+max_usd,public,aggregate,keep
+p90_usd,public,aggregate,keep
+pct_of_all_usd,public,aggregate,keep
+first_payment,public,date range of payments,keep
+last_payment,public,date range of payments,keep
+check_digit_ok,internal,quality result,not in shared view
+in_registry,internal,quality result,not in shared view
+registry_details_published,internal,quality result,not in shared view
+registered_as_individual,internal,quality result,not in shared view
+issued_before_first_payment,internal,quality result,not in shared view
+active_at_last_payment,internal,quality result,not in shared view
+state_agrees,internal,quality result,not in shared view
+last_name_agrees,internal,quality result,not in shared view
+match_probability,internal,matching score,not in shared view
+match_weight,internal,matching score,not in shared view
+steward_decision,internal,review status,not in shared view
+record_key,pseudonymous,salted pseudonym of record_id; the data team maps it back through restricted.record_key_map,keep

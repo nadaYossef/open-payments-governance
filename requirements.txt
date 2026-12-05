@@ -1,0 +1,26 @@
+# Python 3.12. Install: pip install -r requirements.txt
+duckdb==2.0.1
+pandas==3.1.2
+pyarrow==26.0.1
+requests==2.34.2
+
+# transformation and tests
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+
+# data quality (GX talks to DuckDB through SQLAlchemy)
+great_expectations==1.25.0
+SQLAlchemy==2.0.59
+duckdb_engine==0.17.0
+
+# record linkage and privacy
+splink==5.0.0
+presidio_analyzer==2.2.366
+presidio_anonymizer==2.2.366
+spacy==3.8.18
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+# lineage
+openlineage-python==1.55.0
+
+pytest==9.2.0

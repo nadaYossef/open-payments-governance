@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: recipient_key_map
+    description: RESTRICTED. NPI -> salted pseudonym used in the shared view. Data team only.
+    columns:
+      - name: npi
+        data_tests: [unique, not_null]
+      - name: recipient_key
+        description: "'R' + first 16 hex characters of sha256(NPI + secret salt)."
+        data_tests: [unique, not_null]
+
+  - name: record_key_map
+    description: RESTRICTED. CMS record_id -> salted record_key used in the shared view. Data team only.
+    columns:
+      - name: record_id
+        data_tests: [unique, not_null]
+      - name: record_key
+        data_tests: [unique, not_null]

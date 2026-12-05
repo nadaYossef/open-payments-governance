@@ -1,0 +1,44 @@
+name: open_payments
+version: "1.0.0"
+config-version: 2
+profile: open_payments
+
+model-paths: ["models"]
+test-paths: ["tests"]
+# governance/policy holds the classification policy: one file, read by people AND by the tests
+seed-paths: ["seeds", "../governance/policy"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Business and quality rules live here, in one place. Tests read them; nothing is hard-coded in SQL.
+vars:
+  program_year: 2025
+  # CMS headline for PY2025 general payments (published rounded to $0.01B) and how far the load may drift
+  cms_general_payments_usd: 3920000000
+  cms_reconcile_tolerance_pct: 0.25
+  # ISS-010: a payment above this is reviewed by a person before the data is published
+  large_payment_review_usd: 10000000
+  # Change_Type values seen and reviewed (ISS-001). A new spelling must fail until someone looks at it.
+  reviewed_change_types: ["NEW", "ADD"]
+  # ISS-015: smallest number of recipients a quasi-identifier combination in the shared view may describe
+  k_anonymity_k: 5
+
+models:
+  open_payments:
+    staging:
+      +schema: staging
+      +materialized: table
+    marts:
+      +schema: marts
+      +materialized: table
+    restricted:
+      +schema: restricted      # person-level mappings: data team only
+      +materialized: table
+    shared:
+      +schema: shared          # the only objects meant for people outside the data team
+      +materialized: view
+
+seeds:
+  open_payments:
+    +schema: reference

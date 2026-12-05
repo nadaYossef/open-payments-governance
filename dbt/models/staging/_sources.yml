@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: >
+      Files exactly as delivered (every column TEXT), loaded by ingest/load_raw.py. Each row carries
+      _source_file and _load_id; raw._load_log ties the load to the SHA-256 in governance/source_register.csv.
+    tables:
+      - name: op_general_payments
+        description: CMS Open Payments PY2025 general payments (OP_DTL_GNRL_PGYR2025_P06302026_06032026.csv), 91 columns.
+        columns:
+          - name: Record_ID
+            data_tests: [not_null]
+      - name: nppes_providers
+        description: >
+          NPPES NPI registry, November 2026 full file. Only 16 of 330 columns are loaded (data minimisation;
+          the reasons are listed in ingest/load_raw.py NPPES_KEEP).
+        columns:
+          - name: NPI
+            data_tests: [not_null, unique]
+      - name: _load_log
+        description: One row per load (table, rows, columns, rejected lines, source SHA-256).
+
+  - name: governance
+    schema: governance
+    description: Tables written by the governance scripts (privacy/, matching/), read by the shared view and reports.
+    tables:
+      - name: free_text_redacted
+        description: md5 of each distinct Contextual_Information text -> Presidio-redacted text (privacy/scan_free_text.py).
+        columns:
+          - name: text_md5
+            data_tests: [unique, not_null]
+      - name: free_text_findings
+        description: One row per text where Presidio found personal data (entity types, records affected); no original text.
+      - name: npi_match_suggestions
+        description: Suggested NPIs for payments reported without one (matching/match_missing_npi.py), pending steward review.
+        columns:
+          - name: record_id
+            data_tests: [unique, not_null]
+
+  - name: restricted
+    schema: restricted
+    tables:
+      - name: _key_salt
+        description: The secret salt for recipient pseudonyms (privacy/init_key_salt.py). One row; never exported.

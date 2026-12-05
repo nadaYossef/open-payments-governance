@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: fct_general_payments
+    description: One row per payment record. Shareable grain (no names, no street addresses).
+    columns:
+      - name: record_id
+        data_tests: [unique, not_null]
+      - name: payer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_payer')
+                field: payer_id
+
+  - name: dim_payer
+    description: One row per paying company; reported_variants > 1 means the id was reported under several names or addresses.
+    columns:
+      - name: payer_id
+        data_tests: [unique, not_null]
+
+  - name: rpt_payer_summary
+    description: Per company totals with medians; everyday payments separated from licence and acquisition deals (ISS-010).
+    columns:
+      - name: payer_id
+        data_tests: [unique, not_null]
+
+  - name: rpt_nature_summary
+    description: Per nature of payment, counts, totals, median, 90th percentile and maximum.
+    columns:
+      - name: payment_nature
+        data_tests: [unique, not_null]
+
+  - name: rpt_npi_validation
+    description: >
+      One row per recipient NPI in the payments, checked against the NPPES registry: check digit, exists,
+      registered as an individual, issued before the first payment, active at the last payment, state and
+      last name agree. Only yes/no results are kept; names are compared, never copied.
+    columns:
+      - name: npi
+        data_tests: [unique, not_null]
+
+  - name: k_anonymity_groups
+    description: >
+      Recipients per (state, ZIP3, profession, specialty) among individuals with an NPI. Drives ZIP3
+      suppression in shared.v_payments_masked (ISS-015). Aggregate only.
+    columns:
+      - name: recipients
+        data_tests: [not_null]
+
+unit_tests:
+  - name: npi_check_digit_and_registry_checks
+    description: 1234567893 is the CMS example of a valid NPI; changing its last digit must fail the check digit.
+    model: rpt_npi_validation
+    given:
+      - input: ref('stg_general_payments')
+        format: csv
+        rows: |
+          recipient_npi,recipient_type,recipient_state,recipient_last_name,amount_usd,payment_date
+          1234567893,physician,MD,Smith,10.00,2025-03-01
+          1234567890,physician,MD,Smith,10.00,2025-03-01
+          1245319599,physician,CA,Jones,5.00,2025-06-01
+      - input: ref('stg_nppes_providers')
+        format: csv
+        rows: |
+          npi,entity_type,last_name,practice_state,enumeration_date,deactivation_date,reactivation_date
+          1234567893,individual,SMITH,MD,2010-01-01,,
+          1245319599,individual,JONES,NY,2025-07-01,2025-05-01,
+    expect:
+      format: csv
+      rows: |
+        npi,check_digit_ok,in_registry,issued_before_first_payment,active_at_last_payment,state_agrees,last_name_agrees
+        1234567893,true,true,true,true,true,true
+        1234567890,false,false,,true,,
+        1245319599,true,true,false,false,false,true

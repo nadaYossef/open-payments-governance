@@ -1,0 +1,14 @@
+# No secrets: a local DuckDB file. Run dbt from this folder (dbt build --profiles-dir .).
+open_payments:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('OP_WAREHOUSE', '../../data/warehouse/open_payments.duckdb') }}"
+      threads: 1
+      settings:
+        # built on an 8 GB laptop: above 2 GB DuckDB spills to disk (<warehouse>.tmp, next to the file)
+        # instead of starving the machine. temp_directory is NOT set here: dbt re-applies settings on every
+        # connection and DuckDB refuses to move a temp directory that is already in use.
+        memory_limit: 2GB
+        preserve_insertion_order: false
