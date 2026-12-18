@@ -81,7 +81,7 @@ quality/scorecard.py → docs/quality_scorecard.md      lineage/emit_lineage.py 
 | Check digit (Luhn, prefix 80840) | 0 | |
 | In the registry | 4 | |
 | Issued before the first payment | 3,211 NPIs (0.32%) | 6,966 of their records are dated before the NPI existed, median 86 days (ISS-013) |
-| Active at the last payment | 1,203 NPIs (0.12%) | 2,768 records, $4.03 M paid on or after deactivation (ISS-014) |
+| Active at the last payment | 1,203 NPIs (0.12%) | The issue log (ISS-014) counts 2,768 records, $4.03 M, dated on or after deactivation, across 1,227 NPIs. The two figures come from different checks (NPI level here, record level in the log) and the 24-NPI difference is not yet reconciled |
 | Registry details published | 2,800 NPIs redacted by NPPES | counted as *unknown*, not as failed |
 
 ### Missing NPIs: record linkage
